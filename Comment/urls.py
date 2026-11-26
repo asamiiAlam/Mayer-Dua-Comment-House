@@ -22,7 +22,8 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('Accounts.urls')), 
-    path('api-auth/', include('rest_framework.urls')),  # Include the URLs from the Django REST framework
+    path('api-auth/', include('rest_framework.urls')), 
+     path('project/', include('Project.urls')), # Include the URLs from the Django REST framework
     
      # Include the URLs from the Acoounts app
 ]

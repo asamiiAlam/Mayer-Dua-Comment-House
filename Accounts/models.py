@@ -36,7 +36,7 @@ class UerManager(BaseUserManager):
 
 class User(AbstractBaseUser,PermissionsMixin):
     email = models.EmailField(unique=True)
-    phone_number = models.CharField(max_length=11, validators=[phone_validator], unique=True,blank=True,null=True)
+    phone_number = models.CharField(max_length=11, validators=[phone_validator],blank=True,null=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     name= models.CharField(max_length=255, blank=True)

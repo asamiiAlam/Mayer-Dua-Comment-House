@@ -10,6 +10,7 @@ class RegisterUser(generics.CreateAPIView):
     permission_classes = [AllowAny]
     queryset = User.objects.all()
     serializer_class = UserSerializer
+    
 from rest_framework.views import APIView, Response
 
 class LoginUser(APIView):
