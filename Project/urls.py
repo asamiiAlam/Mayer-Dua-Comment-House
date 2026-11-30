@@ -17,14 +17,17 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
-from Project.views import BlogDetailView, BlogListView, CommentDetailView, CommentListView, ReplyDetailView, ReplyListView
-
+from Project.views import Add_A_Nested_Reply, BlogDetailView, BlogListView, CommentDetailView, CommentListView, Comments_For_A_Blog, Replies_For_A_Comment, Reply_Er_Under_A_ALL_Nested_Reply, ReplyDetailView, ReplyListView
+Add_A_Nested_Reply  
 urlpatterns = [
   path('blog/', BlogListView.as_view(), name='blog-list'),
   path('blog/<int:pk>/', BlogDetailView.as_view(), name='blog-detail'),
-  path('comment/',CommentListView.as_view(), name='comment-list'),
+  path('comment_with_replies/',CommentListView.as_view(), name='comment-list'),
   path('comment/<int:pk>/', CommentDetailView.as_view(), name='comment-detail'),
   path('reply/', ReplyListView.as_view(), name='reply-list'),
   path('reply/<int:pk>/', ReplyDetailView.as_view(), name='reply-detail'),
-
+  path('blog/<int:blog_id>/comments/', Comments_For_A_Blog.as_view(), name='comment-list-for-blog'),
+  path('Replies_For_A_Comment/<int:comment_id>/', Replies_For_A_Comment.as_view(), name='reply-list-for-comment'),
+  path('add_nested_reply/<int:parent_id>/', Add_A_Nested_Reply.as_view(), name='add-nested-reply'),
+  path('Replies_Of_A_Reply/<int:parent_id>/', Reply_Er_Under_A_ALL_Nested_Reply.as_view(), name='reply-list-for-reply')
 ]

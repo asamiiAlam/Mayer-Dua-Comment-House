@@ -9,7 +9,7 @@ class Reply(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     author = models.ForeignKey('Accounts.User', on_delete=models.CASCADE, related_name='replies_by_author')
     comment = models.ForeignKey('Comment', on_delete=models.CASCADE, related_name='replies', null=True, blank=True)
-
+    parent = models.ForeignKey('self', on_delete=models.CASCADE, related_name='children', null=True, blank=True)
     def __str__(self):
         return f"Reply by {self.author.email} on {self.comment.id}"
 class Comment(models.Model):
@@ -31,3 +31,5 @@ class Blog(models.Model):
 
     def __str__(self):
         return self.title
+
+
